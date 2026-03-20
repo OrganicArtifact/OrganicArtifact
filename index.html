@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrganicArtifact — Industrial Steel Art & Sculpture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:    #0A0907;
+  --iron:     #1C1A17;
+  --forge:    #2E2B26;
+  --ash:      #4A4640;
+  --rust:     #8B3A1A;
+  --rust-lt:  #C4532A;
+  --amber:    #D4924A;
+  --steel:    #8C9BA8;
+  --fog:      #C8C4BC;
+  --bone:     #EDE8E0;
+  --white:    #F7F4EF;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--bone);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  cursor: none;
+  overflow-x: hidden;
+}
+#cursor {
+  width: 12px; height: 12px;
+  background: var(--rust-lt);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+}
+#cursor.hover {
+  width: 46px; height: 46px;
+  background: rgba(196,83,42,0.15);
+  border: 1px solid var(--rust-lt);
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.55;
+}
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 3.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: rgba(10,9,7,0.85);
+  backdrop-filter: blur(16px);
+}
+.logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; letter-spacing: 0.12em; color: var(--white); text-decoration: none; }
+.logo span { color: var(--rust-lt); }
+nav { display: flex; gap: 2.5rem; }
+nav a { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fog); text-decoration: none; transition: color 0.2s; cursor: none; }
+nav a:hover { color: var(--amber); }
+.btn-cart {
+  display: flex; align-items: center; gap: 0.6rem;
+  background: var(--rust); color: var(--white); border: none;
+  padding: 0.6rem 1.4rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.72rem;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  cursor: none; transition: background 0.2s;
+}
+.btn-cart:hover { background: var(--rust-lt); }
+
+/* HERO */
+.hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 72px; overflow: hidden; }
+.hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem 5rem 5rem; position: relative; }
+.hero-left::before {
+  content: 'OA';
+  font-family: 'Bebas Neue', sans-serif; font-size: 28vw;
+  color: rgba(255,255,255,0.022); position: absolute; top: 50%; left: -2rem;
+  transform: translateY(-50%); line-height: 1; pointer-events: none;
+}
+.hero-tag { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--rust-lt); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+.hero-tag::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--rust-lt); }
+.hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 6.5vw, 7rem); line-height: 0.92; letter-spacing: 0.03em; color: var(--white); margin-bottom: 2rem; }
+.hero-title em { font-family: 'DM Serif Display', serif; font-style: italic; color: var(--amber); letter-spacing: 0; }
+.hero-desc { font-size: 0.92rem; line-height: 1.9; color: var(--fog); max-width: 400px; margin-bottom: 3rem; }
+.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary { background: var(--rust-lt); color: var(--white); border: none; padding: 1rem 2.4rem; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; cursor: none; text-decoration: none; display: inline-block; transition: background 0.25s; }
+.btn-primary:hover { background: var(--rust); }
+.btn-outline { background: transparent; color: var(--fog); border: 1px solid rgba(200,196,188,0.3); padding: 1rem 2.4rem; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; cursor: none; text-decoration: none; display: inline-block; transition: all 0.25s; }
+.btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+.hero-right { position: relative; background: var(--iron); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hero-right-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 40%, rgba(139,58,26,0.25) 0%, transparent 55%), radial-gradient(ellipse at 20% 80%, rgba(212,146,74,0.1) 0%, transparent 45%), linear-gradient(160deg, #1C1A17 0%, #0F0E0C 100%); }
+.hero-badge { position: absolute; bottom: 2.5rem; left: 2.5rem; background: rgba(10,9,7,0.85); border: 1px solid rgba(196,83,42,0.4); padding: 1rem 1.4rem; z-index: 3; }
+.hero-badge-label { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust-lt); margin-bottom: 0.25rem; }
+.hero-badge-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.06em; color: var(--white); }
+
+/* TICKER */
+.ticker { background: var(--rust); padding: 0.75rem 0; overflow: hidden; white-space: nowrap; }
+.ticker-track { display: inline-block; animation: ticker 26s linear infinite; }
+.ticker-track span { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,244,239,0.85); padding: 0 2.5rem; }
+.ticker-track .sep { color: rgba(247,244,239,0.35); padding: 0; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SECTIONS */
+section { padding: 6rem 5rem; }
+.eyebrow { font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--rust-lt); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem; }
+.eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--rust-lt); }
+.section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.2rem, 4vw, 4rem); letter-spacing: 0.04em; color: var(--white); line-height: 1; margin-bottom: 0.6rem; }
+.section-title em { font-family: 'DM Serif Display', serif; font-style: italic; color: var(--amber); letter-spacing: 0; }
+.section-sub { font-size: 0.88rem; line-height: 1.85; color: var(--ash); max-width: 500px; margin-bottom: 3rem; }
+
+/* SHOP */
+#shop { background: var(--iron); }
+.filter-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.f-btn { background: transparent; border: 1px solid rgba(255,255,255,0.1); color: var(--fog); padding: 0.5rem 1.3rem; font-family: 'DM Sans', sans-serif; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; cursor: none; transition: all 0.2s; }
+.f-btn:hover, .f-btn.active { background: var(--rust); border-color: var(--rust); color: var(--white); }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5px; }
+.product-card { background: var(--forge); position: relative; cursor: none; overflow: hidden; transition: transform 0.35s ease; }
+.product-card:hover { transform: translateY(-4px); }
+.p-img { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--iron); display: flex; align-items: center; justify-content: center; }
+.p-img-inner { width: 100%; height: 100%; transition: transform 0.55s ease; }
+.product-card:hover .p-img-inner { transform: scale(1.06); }
+.p-badge { position: absolute; top: 1rem; left: 1rem; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.28rem 0.65rem; z-index: 2; }
+.p-badge.rare { background: var(--rust); color: var(--white); }
+.p-badge.new  { background: var(--ash); color: var(--fog); }
+.p-badge.sale { background: var(--amber); color: var(--black); }
+.p-hover-actions { position: absolute; inset: 0; background: rgba(10,9,7,0.65); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; opacity: 0; transition: opacity 0.3s ease; z-index: 3; }
+.product-card:hover .p-hover-actions { opacity: 1; }
+.p-hover-actions button { background: var(--rust-lt); color: var(--white); border: none; padding: 0.75rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; cursor: none; width: 72%; transition: background 0.2s; }
+.p-hover-actions button:hover { background: var(--rust); }
+.p-hover-actions button.sec { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: var(--fog); }
+.p-hover-actions button.sec:hover { border-color: var(--amber); color: var(--amber); }
+.p-info { padding: 1.3rem 1.5rem 1.6rem; }
+.p-category { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust-lt); margin-bottom: 0.4rem; }
+.p-name { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--bone); margin-bottom: 0.4rem; line-height: 1.3; }
+.p-desc { font-size: 0.76rem; color: var(--ash); line-height: 1.6; margin-bottom: 0.9rem; }
+.p-price-row { display: flex; align-items: baseline; gap: 0.7rem; }
+.p-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.35rem; letter-spacing: 0.05em; color: var(--white); }
+.p-orig { font-size: 0.8rem; color: var(--ash); text-decoration: line-through; }
+.p-save { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+.p-mat { font-size: 0.62rem; letter-spacing: 0.1em; color: var(--ash); margin-top: 0.5rem; text-transform: uppercase; }
+
+/* FEATURED */
+.featured-listing { background: var(--black); padding: 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; border-top: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04); }
+.featured-img-wrap { position: relative; aspect-ratio: 1; background: var(--iron); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.featured-label-overlay { position: absolute; top: 1.5rem; left: 1.5rem; background: var(--rust); font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--white); padding: 0.3rem 0.75rem; }
+.featured-price { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; letter-spacing: 0.06em; color: var(--white); line-height: 1; margin: 1.5rem 0; }
+.featured-details { list-style: none; margin-bottom: 2rem; }
+.featured-details li { font-size: 0.82rem; color: var(--fog); padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; gap: 0.75rem; }
+.featured-details li::before { content: '—'; color: var(--rust-lt); font-size: 0.7rem; }
+
+/* ABOUT */
+.about-section { background: var(--black); display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.about-visual { background: var(--forge); position: relative; overflow: hidden; min-height: 520px; display: flex; align-items: center; justify-content: center; }
+.about-visual-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(139,58,26,0.2) 0%, transparent 70%), linear-gradient(135deg, #2E2B26 0%, #1C1A17 100%); }
+.about-text { padding: 5rem 5rem 5rem 4rem; display: flex; flex-direction: column; justify-content: center; }
+.about-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+.about-stat { padding: 1.4rem; border: 1px solid rgba(255,255,255,0.07); }
+.stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; letter-spacing: 0.06em; color: var(--amber); line-height: 1; margin-bottom: 0.3rem; }
+.stat-lbl { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ash); }
+
+/* PROCESS */
+.process-section { background: var(--iron); }
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
+.process-step { padding: 2rem; border: 1px solid rgba(255,255,255,0.06); }
+.step-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: rgba(196,83,42,0.2); line-height: 1; margin-bottom: 1rem; }
+.step-title { font-family: 'DM Serif Display', serif; font-size: 1.05rem; color: var(--bone); margin-bottom: 0.6rem; }
+.step-desc { font-size: 0.78rem; line-height: 1.7; color: var(--ash); }
+
+/* REVIEWS */
+.reviews-section { background: var(--black); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 3rem; }
+.review-card { background: var(--iron); padding: 2rem; }
+.review-stars { color: var(--amber); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+.review-body { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 0.98rem; line-height: 1.7; color: var(--fog); margin-bottom: 1.4rem; }
+.review-author { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ash); }
+
+/* NEWSLETTER */
+.newsletter { background: var(--rust); padding: 4.5rem 5rem; display: flex; align-items: center; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+.nl-text h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 0.06em; color: var(--white); margin-bottom: 0.4rem; }
+.nl-text p { font-size: 0.85rem; color: rgba(247,244,239,0.7); }
+.nl-form { display: flex; gap: 0; }
+.nl-form input { padding: 1rem 1.5rem; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.2); border-right: none; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.85rem; width: 280px; outline: none; }
+.nl-form input::placeholder { color: rgba(247,244,239,0.45); }
+.nl-form button { background: var(--black); color: var(--white); border: 1px solid var(--black); padding: 1rem 1.8rem; font-family: 'DM Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; cursor: none; white-space: nowrap; transition: background 0.2s; }
+.nl-form button:hover { background: var(--iron); }
+
+/* FOOTER */
+footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.05); padding: 4rem 5rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.12em; color: var(--white); display: block; margin-bottom: 1rem; }
+.footer-logo span { color: var(--rust-lt); }
+.footer-desc { font-size: 0.8rem; line-height: 1.8; color: var(--ash); margin-bottom: 1.5rem; }
+.footer-socials { display: flex; gap: 0.6rem; }
+.s-btn { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--ash); font-size: 0.72rem; cursor: none; text-decoration: none; transition: all 0.2s; }
+.s-btn:hover { border-color: var(--rust-lt); color: var(--rust-lt); }
+.footer-col h4 { font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--rust-lt); margin-bottom: 1.2rem; }
+.footer-col a { display: block; font-size: 0.8rem; color: var(--ash); text-decoration: none; margin-bottom: 0.6rem; transition: color 0.2s; cursor: none; }
+.footer-col a:hover { color: var(--bone); }
+.footer-bar { background: var(--black); border-top: 1px solid rgba(255,255,255,0.04); padding: 1.2rem 5rem; display: flex; justify-content: space-between; }
+.footer-bar p { font-size: 0.68rem; color: rgba(255,255,255,0.2); letter-spacing: 0.08em; }
+
+/* CART */
+.overlay { position: fixed; inset: 0; background: rgba(10,9,7,0.72); z-index: 600; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.overlay.open { opacity: 1; pointer-events: all; }
+.cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 430px; background: var(--iron); z-index: 700; transform: translateX(100%); transition: transform 0.38s cubic-bezier(0.4,0,0.2,1); display: flex; flex-direction: column; border-left: 1px solid rgba(255,255,255,0.06); }
+.cart-drawer.open { transform: translateX(0); }
+.cart-head { padding: 1.8rem 2rem; border-bottom: 1px solid rgba(255,255,255,0.07); display: flex; justify-content: space-between; align-items: center; }
+.cart-head-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.1em; color: var(--white); }
+.cart-x { background: none; border: none; color: var(--fog); font-size: 1.2rem; cursor: none; transition: color 0.2s; }
+.cart-x:hover { color: var(--rust-lt); }
+.cart-body { flex: 1; overflow-y: auto; padding: 1.5rem 2rem; }
+.cart-empty-state { text-align: center; padding: 4rem 1rem; color: var(--ash); font-size: 0.85rem; line-height: 1.8; }
+.cart-empty-icon { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(255,255,255,0.06); display: block; margin-bottom: 1rem; }
+.cart-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); align-items: flex-start; }
+.ci-thumb { width: 72px; height: 72px; flex-shrink: 0; }
+.ci-info { flex: 1; }
+.ci-name { font-family: 'DM Serif Display', serif; font-size: 0.95rem; color: var(--bone); margin-bottom: 0.2rem; }
+.ci-price { font-size: 0.78rem; color: var(--fog); }
+.ci-remove { background: none; border: none; color: var(--ash); font-size: 0.8rem; cursor: none; transition: color 0.2s; }
+.ci-remove:hover { color: var(--rust-lt); }
+.cart-foot { padding: 1.8rem 2rem; border-top: 1px solid rgba(255,255,255,0.07); }
+.cart-total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; }
+.cart-total-lbl { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ash); }
+.cart-total-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.06em; color: var(--white); }
+.btn-checkout { width: 100%; background: var(--rust-lt); color: var(--white); border: none; padding: 1.1rem; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; cursor: none; transition: background 0.2s; }
+.btn-checkout:hover { background: var(--rust); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+.fu { animation: fadeUp 0.8s ease both; }
+.d1 { animation-delay: 0.12s; } .d2 { animation-delay: 0.26s; } .d3 { animation-delay: 0.4s; }
+
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 8rem 3rem 3rem; }
+  .hero-right { min-height: 55vh; }
+  .about-section { grid-template-columns: 1fr; }
+  .about-visual { min-height: 300px; }
+  .about-text { padding: 3rem; }
+  .featured-listing { grid-template-columns: 1fr; padding: 3rem; }
+  .process-grid { grid-template-columns: 1fr 1fr; }
+  footer { grid-template-columns: 1fr 1fr; padding: 3rem; }
+  section { padding: 4rem 2.5rem; }
+  .newsletter { padding: 3rem; }
+}
+@media (max-width: 680px) {
+  header { padding: 1rem 1.5rem; }
+  nav { display: none; }
+  .process-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .cart-drawer { width: 100%; }
+  .nl-form { flex-direction: column; }
+  .nl-form input { width: 100%; border-right: 1px solid rgba(255,255,255,0.2); border-bottom: none; }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+
+<header>
+  <a href="#" class="logo">Organic<span>Artifact</span></a>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#featured">Featured</a>
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+    <a href="#reviews">Reviews</a>
+  </nav>
+  <button class="btn-cart" onclick="openCart()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Cart <span id="cart-count">0</span>
+  </button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag fu">Ships from Cincinnati, Ohio</p>
+    <h1 class="hero-title fu d1">Industrial<br>Steel <em>Art</em><br>&amp; Sculpture</h1>
+    <p class="hero-desc fu d2">Reclaimed metal. Vintage chain. Forged by hand in Ohio. Each piece a permanent record of industry, weight, and time.</p>
+    <div class="hero-ctas fu d3">
+      <a href="#shop" class="btn-primary">Shop Collection</a>
+      <a href="#featured" class="btn-outline">Featured Piece</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <svg viewBox="0 0 380 440" fill="none" style="width:340px;height:400px;position:relative;z-index:2;">
+      <defs>
+        <linearGradient id="mg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9BA8B2"/><stop offset="45%" stop-color="#6B7880"/><stop offset="100%" stop-color="#2A3038"/></linearGradient>
+        <linearGradient id="mg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8A9BA8"/><stop offset="55%" stop-color="#505A65"/><stop offset="100%" stop-color="#1E2428"/></linearGradient>
+        <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B3A1A"/><stop offset="100%" stop-color="#5A2010"/></linearGradient>
+        <filter id="ds"><feDropShadow dx="4" dy="8" stdDeviation="8" flood-color="rgba(0,0,0,0.6)"/></filter>
+      </defs>
+      <ellipse cx="190" cy="400" rx="120" ry="16" fill="rgba(0,0,0,0.45)"/>
+      <g filter="url(#ds)" transform="translate(108,300) rotate(-15)">
+        <rect x="0" y="18" width="108" height="46" rx="23" fill="url(#mg1)" stroke="#4A5560" stroke-width="1.5"/>
+        <rect x="13" y="30" width="82" height="22" rx="11" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="2"/>
+        <line x1="9" y1="27" x2="99" y2="27" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+      </g>
+      <g filter="url(#ds)" transform="translate(152,210) rotate(80)">
+        <rect x="0" y="18" width="118" height="50" rx="25" fill="url(#mg2)" stroke="#3A4450" stroke-width="1.5"/>
+        <rect x="14" y="31" width="90" height="24" rx="12" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="2"/>
+        <ellipse cx="22" cy="43" rx="9" ry="6" fill="url(#rg)" opacity="0.55"/>
+        <ellipse cx="90" cy="52" rx="6" ry="4" fill="url(#rg)" opacity="0.38"/>
+      </g>
+      <g filter="url(#ds)" transform="translate(136,108) rotate(18)">
+        <rect x="0" y="14" width="128" height="55" rx="27" fill="url(#mg1)" stroke="#4A5560" stroke-width="1.5"/>
+        <rect x="15" y="27" width="98" height="29" rx="14" fill="none" stroke="rgba(0,0,0,0.38)" stroke-width="2.5"/>
+        <line x1="12" y1="23" x2="116" y2="23" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+        <ellipse cx="100" cy="41" rx="7" ry="5" fill="url(#rg)" opacity="0.48"/>
+      </g>
+      <g filter="url(#ds)" transform="translate(198,162) rotate(65)">
+        <rect x="0" y="9" width="72" height="32" rx="16" fill="url(#mg2)" stroke="#3A4450" stroke-width="1"/>
+        <rect x="10" y="18" width="52" height="14" rx="7" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(78,360)">
+        <ellipse cx="112" cy="28" rx="112" ry="20" fill="#3A2010"/>
+        <rect x="14" y="10" width="196" height="22" rx="4" fill="#5A3820"/>
+        <rect x="14" y="10" width="196" height="7" rx="4" fill="#7A5030"/>
+        <line x1="28" y1="16" x2="188" y2="16" stroke="rgba(0,0,0,0.14)" stroke-width="1"/>
+      </g>
+    </svg>
+    <div class="hero-badge">
+      <div class="hero-badge-label">Featured Piece</div>
+      <div class="hero-badge-val">From $1,225</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Free Shipping</span><span class="sep"> · </span><span>Made in Ohio</span><span class="sep"> · </span><span>Reclaimed Materials</span><span class="sep"> · </span><span>9 Years on Etsy</span><span class="sep"> · </span><span>Certificate of Authenticity</span><span class="sep"> · </span><span>30-Day Returns</span><span class="sep"> · </span><span>Rare Finds</span><span class="sep"> · </span>
+    <span>Free Shipping</span><span class="sep"> · </span><span>Made in Ohio</span><span class="sep"> · </span><span>Reclaimed Materials</span><span class="sep"> · </span><span>9 Years on Etsy</span><span class="sep"> · </span><span>Certificate of Authenticity</span><span class="sep"> · </span><span>30-Day Returns</span><span class="sep"> · </span><span>Rare Finds</span><span class="sep"> · </span>
+  </div>
+</div>
+
+<!-- SHOP -->
+<section id="shop">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;">
+    <div>
+      <p class="eyebrow">The Collection</p>
+      <h2 class="section-title">All <em>Pieces</em></h2>
+    </div>
+    <div class="filter-row" style="margin-bottom:0;">
+      <button class="f-btn active" onclick="filterProducts('all',this)">All</button>
+      <button class="f-btn" onclick="filterProducts('sculpture',this)">Sculpture</button>
+      <button class="f-btn" onclick="filterProducts('wall',this)">Wall Art</button>
+      <button class="f-btn" onclick="filterProducts('decor',this)">Decor</button>
+      <button class="f-btn" onclick="filterProducts('sale',this)">Sale</button>
+    </div>
+  </div>
+  <p class="section-sub" style="margin-top:1rem;">Reclaimed and vintage steel — each item photographed individually. What you see ships to you.</p>
+  <div class="shop-grid" id="shop-grid"></div>
+</section>
+
+<!-- FEATURED -->
+<div class="featured-listing" id="featured">
+  <div class="featured-img-wrap">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(139,58,26,0.22) 0%,transparent 65%),linear-gradient(140deg,#2E2B26 0%,#1C1A17 100%);"></div>
+    <span class="featured-label-overlay">Rare Find</span>
+    <svg viewBox="0 0 320 360" style="width:70%;position:relative;z-index:2;" fill="none">
+      <defs>
+        <linearGradient id="fm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9BA8B4"/><stop offset="50%" stop-color="#5A6470"/><stop offset="100%" stop-color="#1E2428"/></linearGradient>
+        <filter id="fs"><feDropShadow dx="6" dy="10" stdDeviation="10" flood-color="rgba(0,0,0,0.7)"/></filter>
+      </defs>
+      <ellipse cx="160" cy="332" rx="100" ry="14" fill="rgba(0,0,0,0.5)"/>
+      <g filter="url(#fs)" transform="translate(48,178) rotate(-12)">
+        <rect x="0" y="14" width="135" height="58" rx="29" fill="url(#fm)" stroke="#4A5562" stroke-width="2"/>
+        <rect x="16" y="27" width="103" height="32" rx="16" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="3"/>
+      </g>
+      <g filter="url(#fs)" transform="translate(108,98) rotate(78)">
+        <rect x="0" y="14" width="145" height="62" rx="31" fill="url(#fm)" stroke="#3A4452" stroke-width="2"/>
+        <rect x="16" y="29" width="113" height="32" rx="16" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="3"/>
+        <ellipse cx="28" cy="44" rx="10" ry="7" fill="#6B2A10" opacity="0.52"/>
+      </g>
+      <g filter="url(#fs)" transform="translate(88,28) rotate(10)">
+        <rect x="0" y="12" width="158" height="65" rx="32" fill="url(#fm)" stroke="#4A5562" stroke-width="2"/>
+        <rect x="18" y="26" width="122" height="35" rx="17" fill="none" stroke="rgba(0,0,0,0.32)" stroke-width="3"/>
+      </g>
+      <g transform="translate(66,300)">
+        <ellipse cx="94" cy="24" rx="94" ry="18" fill="#3A2010"/>
+        <rect x="10" y="8" width="168" height="20" rx="3" fill="#5A3820"/>
+        <rect x="10" y="8" width="168" height="7" rx="3" fill="#7A5030"/>
+      </g>
+    </svg>
+  </div>
+  <div>
+    <p class="eyebrow">Featured Piece</p>
+    <h2 class="section-title" style="font-size:clamp(2rem,4vw,3.5rem);">Large Chain<br>Sculpture,<br><em>Vintage Steel</em></h2>
+    <div class="featured-price">$1,225.00</div>
+    <ul class="featured-details">
+      <li>Large vintage steel chain, locked in time and fused together</li>
+      <li>Chain recovered from a closed Ohio mill, originally used in steel casting</li>
+      <li>Materials: steel, wax — sealed to preserve original patina</li>
+      <li>Ships from Cincinnati, OH · Free shipping included</li>
+      <li>Returns &amp; exchanges accepted within 30 days</li>
+    </ul>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <button class="btn-primary" onclick="addToCart(1,event)">Add to Cart</button>
+      <button class="btn-outline">Learn More</button>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-section" id="about">
+  <div class="about-visual">
+    <div class="about-visual-bg"></div>
+    <svg viewBox="0 0 280 280" style="width:54%;position:relative;z-index:2;" fill="none">
+      <defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8A9BA8"/><stop offset="100%" stop-color="#2A3038"/></linearGradient></defs>
+      <circle cx="140" cy="140" r="82" stroke="rgba(139,58,26,0.28)" stroke-width="1.5" stroke-dasharray="8 5"/>
+      <circle cx="140" cy="140" r="56" fill="none" stroke="rgba(196,83,42,0.18)" stroke-width="2"/>
+      <circle cx="140" cy="140" r="30" fill="rgba(46,43,38,0.8)" stroke="url(#ag)" stroke-width="2"/>
+      <line x1="140" y1="58" x2="140" y2="84" stroke="url(#ag)" stroke-width="3"/>
+      <line x1="140" y1="196" x2="140" y2="222" stroke="url(#ag)" stroke-width="3"/>
+      <line x1="58" y1="140" x2="84" y2="140" stroke="url(#ag)" stroke-width="3"/>
+      <line x1="196" y1="140" x2="222" y2="140" stroke="url(#ag)" stroke-width="3"/>
+      <line x1="82" y1="82" x2="100" y2="100" stroke="url(#ag)" stroke-width="2"/>
+      <line x1="180" y1="180" x2="198" y2="198" stroke="url(#ag)" stroke-width="2"/>
+      <line x1="198" y1="82" x2="180" y2="100" stroke="url(#ag)" stroke-width="2"/>
+      <line x1="100" y1="180" x2="82" y2="198" stroke="url(#ag)" stroke-width="2"/>
+      <circle cx="140" cy="140" r="10" fill="url(#ag)"/>
+      <circle cx="140" cy="140" r="5" fill="#1C1A17"/>
+    </svg>
+  </div>
+  <div class="about-text">
+    <p class="eyebrow">Our Story</p>
+    <h2 class="section-title">Forged from<br><em>Ohio's</em> History</h2>
+    <p class="section-sub" style="max-width:100%;">OrganicArtifact is a one-person studio out of Cincinnati, Ohio. For nearly a decade, Nate Louis has been sourcing reclaimed industrial materials — chain, steel, iron — from closed mills, foundries, and salvage yards across the Midwest.</p>
+    <p class="section-sub" style="max-width:100%;margin-bottom:0;">The steel is cleaned, treated, and sealed — never over-restored. The patina, the rust, the wear: that's the art.</p>
+    <div class="about-stat-row">
+      <div class="about-stat"><div class="stat-num">9+</div><div class="stat-lbl">Years Making</div></div>
+      <div class="about-stat"><div class="stat-num">35</div><div class="stat-lbl">Sales &amp; Counting</div></div>
+      <div class="about-stat"><div class="stat-num">★4.9</div><div class="stat-lbl">Avg. Rating</div></div>
+      <div class="about-stat"><div class="stat-num">OH</div><div class="stat-lbl">Cincinnati-Made</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <p class="eyebrow">How It's Made</p>
+  <h2 class="section-title">From Mill to <em>Mantle</em></h2>
+  <div class="process-grid">
+    <div class="process-step"><div class="step-num">01</div><div class="step-title">Sourced &amp; Salvaged</div><p class="step-desc">Material is sourced from decommissioned Ohio mills, foundries, and industrial salvage. Only pieces with genuine history are selected.</p></div>
+    <div class="process-step"><div class="step-num">02</div><div class="step-title">Cleaned &amp; Assessed</div><p class="step-desc">Each piece is carefully cleaned to remove loose debris while preserving original patina, rust patterns, and surface character.</p></div>
+    <div class="process-step"><div class="step-num">03</div><div class="step-title">Formed &amp; Fused</div><p class="step-desc">Steel is shaped, weighted, and fused using wax or welding. Composition is considered for visual balance and stability.</p></div>
+    <div class="process-step"><div class="step-num">04</div><div class="step-title">Sealed &amp; Shipped</div><p class="step-desc">Finished pieces are sealed, photographed, documented, and shipped with a certificate of authenticity from Cincinnati, OH.</p></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <p class="eyebrow">Collector Feedback</p>
+  <h2 class="section-title">What People <em>Say</em></h2>
+  <div class="reviews-grid">
+    <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-body">"Absolutely stunning. The chain sculpture is a conversation piece every single time someone visits. The weight and presence of it is unlike anything I've bought online."</p><div class="review-author">— Rebecca T., Columbus OH · Verified Buyer</div></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-body">"Beautifully packaged, incredibly well made. You can feel the history in every link. Nate clearly takes tremendous care with these pieces. Already planning my next order."</p><div class="review-author">— James W., Chicago IL · Verified Buyer</div></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-body">"Rare find is an understatement. This is museum-quality work. The patina is perfect — no over-polishing, no faking it. Just raw, honest industrial art."</p><div class="review-author">— Marcus D., Detroit MI · Verified Buyer</div></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="nl-text">
+    <h2>New Pieces. First Access.</h2>
+    <p>Rare finds go fast. Get notified the moment new work drops.</p>
+  </div>
+  <form class="nl-form" onsubmit="handleNL(event)">
+    <input type="email" placeholder="your@email.com" required>
+    <button type="submit">Notify Me</button>
+  </form>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <span class="footer-logo">Organic<span>Artifact</span></span>
+    <p class="footer-desc">Reclaimed industrial steel art and sculpture. Handmade in Cincinnati, Ohio by Nate Louis. Every piece unique, every piece permanent.</p>
+    <div class="footer-socials">
+      <a href="#" class="s-btn">ig</a>
+      <a href="#" class="s-btn">fb</a>
+      <a href="#" class="s-btn">pt</a>
+      <a href="#" class="s-btn">et</a>
+    </div>
+  </div>
+  <div class="footer-col"><h4>Shop</h4><a href="#">All Pieces</a><a href="#">Sculpture</a><a href="#">Wall Art</a><a href="#">Home Decor</a><a href="#">New Arrivals</a></div>
+  <div class="footer-col"><h4>Info</h4><a href="#">About Nate</a><a href="#">The Process</a><a href="#">Materials</a><a href="#">Press</a><a href="#">Wholesale</a></div>
+  <div class="footer-col"><h4>Support</h4><a href="#">Contact</a><a href="#">Shipping</a><a href="#">Returns</a><a href="#">FAQ</a><a href="#">Track Order</a></div>
+</footer>
+<div class="footer-bar">
+  <p>© 2025 OrganicArtifact — Nate Louis, Cincinnati, OH</p>
+  <p>All pieces are one-of-a-kind originals</p>
+</div>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-head">
+    <span class="cart-head-title">Your Cart</span>
+    <button class="cart-x" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <div class="cart-empty-state"><span class="cart-empty-icon">◻</span><p>Your cart is empty.<br>Each piece is one-of-a-kind.</p></div>
+  </div>
+  <div id="cart-foot" class="cart-foot" style="display:none;">
+    <div class="cart-total-row">
+      <span class="cart-total-lbl">Order Total</span>
+      <span class="cart-total-val" id="cart-total">$0</span>
+    </div>
+    <button class="btn-checkout">Proceed to Checkout</button>
+    <p style="font-size:0.68rem;color:var(--ash);text-align:center;margin-top:0.8rem;letter-spacing:0.06em;">Free shipping · 30-day returns</p>
+  </div>
+</div>
+
+<script>
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+function addHover(els) {
+  els.forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+}
+addHover(document.querySelectorAll('a, button'));
+
+const PRODUCTS = [
+  { id:1, name:"Large Chain Sculpture", cat:"sculpture", badge:"rare", price:1225, orig:null, mat:"Steel, Wax", desc:"Vintage steel chain locked in time. Recovered from an Ohio mill. 2.8 lbs on wood base." },
+  { id:2, name:"Industrial Pipe Wall Mount", cat:"wall", badge:"new", price:480, orig:null, mat:"Cast Iron, Steel", desc:"Repurposed cast iron pipe section, wall-mounted art piece. 18\" span." },
+  { id:3, name:"Forged Link Panel", cat:"wall", badge:"sale", price:320, orig:450, mat:"Steel", desc:"Flattened chain link arrangement, ready to hang. 24\" × 16\"." },
+  { id:4, name:"Gear & Sprocket Stack", cat:"sculpture", badge:null, price:680, orig:null, mat:"Steel, Cast Iron", desc:"Layered industrial gears fused to a steel plate base. One of a kind." },
+  { id:5, name:"Bolt & Rivet Shadowbox", cat:"decor", badge:"new", price:195, orig:null, mat:"Steel, Wood, Glass", desc:"Framed arrangement of antique fasteners. 12\" × 12\" wood and glass frame." },
+  { id:6, name:"Chain Coil Centerpiece", cat:"decor", badge:null, price:340, orig:null, mat:"Steel, Wax", desc:"Tightly coiled vintage chain, sealed and mounted. Tabletop display piece." },
+  { id:7, name:"Iron Anvil Bookend Pair", cat:"decor", badge:"sale", price:285, orig:380, mat:"Cast Iron", desc:"Matching cast iron anvil forms. Heavy, solid. Late 1940s foundry origin." },
+  { id:8, name:"Steel Bar Sculpture No.7", cat:"sculpture", badge:null, price:895, orig:null, mat:"Steel", desc:"Abstract hand-bent steel bar form. Freestanding, 14\" tall. Signed." },
+];
+
+const COLORS = { sculpture: '#2A2C30', wall: '#2C2E2A', decor: '#302A24' };
+
+function pIcon(p) {
+  const c = COLORS[p.cat] || '#2A2C30';
+  if (p.cat === 'sculpture') return `<rect x="22" y="42" width="76" height="34" rx="17" fill="url(#pi${p.id})" stroke="rgba(255,255,255,0.12)" stroke-width="1"/><rect x="32" y="52" width="56" height="14" rx="7" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="1.5"/><rect x="16" y="28" width="88" height="42" rx="21" fill="none" stroke="rgba(155,168,180,0.18)" stroke-width="1" transform="rotate(45 60 60)"/>`;
+  if (p.cat === 'wall') return `<line x1="18" y1="60" x2="102" y2="60" stroke="url(#pi${p.id})" stroke-width="6" stroke-linecap="round"/><line x1="18" y1="45" x2="102" y2="45" stroke="url(#pi${p.id})" stroke-width="3" stroke-linecap="round" opacity="0.5"/><line x1="18" y1="75" x2="102" y2="75" stroke="url(#pi${p.id})" stroke-width="3" stroke-linecap="round" opacity="0.5"/><circle cx="28" cy="60" r="6" fill="url(#pi${p.id})"/><circle cx="92" cy="60" r="6" fill="url(#pi${p.id})"/>`;
+  return `<circle cx="60" cy="60" r="30" stroke="url(#pi${p.id})" stroke-width="5" fill="none"/><circle cx="60" cy="60" r="15" stroke="url(#pi${p.id})" stroke-width="2.5" fill="none" opacity="0.5"/><circle cx="60" cy="60" r="5" fill="url(#pi${p.id})"/><line x1="60" y1="22" x2="60" y2="45" stroke="url(#pi${p.id})" stroke-width="2.5"/><line x1="60" y1="75" x2="60" y2="98" stroke="url(#pi${p.id})" stroke-width="2.5"/><line x1="22" y1="60" x2="45" y2="60" stroke="url(#pi${p.id})" stroke-width="2.5"/><line x1="75" y1="60" x2="98" y2="60" stroke="url(#pi${p.id})" stroke-width="2.5"/>`;
+}
+
+function renderProducts(filter) {
+  const grid = document.getElementById('shop-grid');
+  const list = filter === 'all' ? PRODUCTS : filter === 'sale' ? PRODUCTS.filter(p => p.badge === 'sale') : PRODUCTS.filter(p => p.cat === filter);
+  grid.innerHTML = list.map(p => `
+    <div class="product-card" data-id="${p.id}">
+      <div class="p-img">
+        <div class="p-img-inner" style="background:${COLORS[p.cat]||'#2A2C30'};display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 120 120" style="width:55%;opacity:0.52;" fill="none">
+            <defs><linearGradient id="pi${p.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9BA8B4"/><stop offset="100%" stop-color="#2A3038"/></linearGradient></defs>
+            ${pIcon(p)}
+          </svg>
+        </div>
+        ${p.badge ? `<span class="p-badge ${p.badge}">${p.badge==='rare'?'Rare Find':p.badge==='new'?'New':'Sale'}</span>` : ''}
+        <div class="p-hover-actions">
+          <button onclick="addToCart(${p.id},event)">Add to Cart</button>
+          <button class="sec">View Details</button>
+        </div>
+      </div>
+      <div class="p-info">
+        <div class="p-category">${p.cat}</div>
+        <div class="p-name">${p.name}</div>
+        <div class="p-desc">${p.desc}</div>
+        <div class="p-price-row">
+          <span class="p-price">$${p.price.toLocaleString()}</span>
+          ${p.orig ? `<span class="p-orig">$${p.orig.toLocaleString()}</span><span class="p-save">Save $${p.orig - p.price}</span>` : ''}
+        </div>
+        <div class="p-mat">Materials: ${p.mat}</div>
+      </div>
+    </div>`).join('');
+  addHover(document.querySelectorAll('.product-card, .p-hover-actions button'));
+}
+
+function filterProducts(filter, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderProducts(filter);
+  document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+}
+
+let cart = [];
+function addToCart(id, e) {
+  if (e) e.stopPropagation();
+  const p = PRODUCTS.find(x => x.id === id);
+  const ex = cart.find(x => x.id === id);
+  if (ex) ex.qty++; else cart.push({ ...p, qty: 1 });
+  updateCart(); openCart();
+}
+function removeFromCart(id) { cart = cart.filter(x => x.id !== id); updateCart(); }
+function updateCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('cart-total').textContent = '$' + total.toLocaleString();
+  const body = document.getElementById('cart-body');
+  const foot = document.getElementById('cart-foot');
+  if (!cart.length) {
+    body.innerHTML = `<div class="cart-empty-state"><span class="cart-empty-icon">◻</span><p>Your cart is empty.<br>Each piece is one-of-a-kind.</p></div>`;
+    foot.style.display = 'none';
+  } else {
+    foot.style.display = 'block';
+    body.innerHTML = cart.map(i => `<div class="cart-item">
+      <div class="ci-thumb" style="background:${COLORS[i.cat]||'#2A2C30'};display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 60 60" style="width:55%;opacity:0.45;" fill="none"><circle cx="30" cy="30" r="16" stroke="#9BA8B4" stroke-width="2.5" fill="none"/></svg>
+      </div>
+      <div class="ci-info">
+        <div class="ci-name">${i.name}</div>
+        <div class="ci-price">$${i.price.toLocaleString()} · Qty ${i.qty}</div>
+      </div>
+      <button class="ci-remove" onclick="removeFromCart(${i.id})">✕</button>
+    </div>`).join('');
+  }
+}
+function openCart() { document.getElementById('overlay').classList.add('open'); document.getElementById('cart-drawer').classList.add('open'); }
+function closeCart() { document.getElementById('overlay').classList.remove('open'); document.getElementById('cart-drawer').classList.remove('open'); }
+function handleNL(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = "You're in ✓"; btn.style.background = '#2E4028';
+  e.target.querySelector('input').value = '';
+  setTimeout(() => { btn.textContent = 'Notify Me'; btn.style.background = ''; }, 3000);
+}
+renderProducts('all');
+</script>
+</body>
+</html>
